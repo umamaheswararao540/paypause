@@ -1,0 +1,6 @@
+{"updated": "2026-12-26", "channels": [
+ {"name":"SEBI Check","aliases":[],"url":"https://www.sebi.gov.in/upi-verification.html"},
+ {"name":"SEBI","aliases":["securities and exchange board"],"url":"https://www.sebi.gov.in"},
+ {"name":"NSE","aliases":["national stock exchange","ashishkumar chauhan","ashish chauhan"],"url":"https://www.nseindia.com"},
+ {"name":"RBI","aliases":["reserve bank"],"url":"https://www.rbi.org.in"}
+]}

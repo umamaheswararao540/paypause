@@ -1,0 +1,9 @@
+name = "paypause-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Your GitHub Pages origin only, with no path and no trailing slash
+ALLOWED_ORIGIN = "https://YOUR-USERNAME.github.io"
+GEMINI_MODEL = "gemini-3.8-flash"
+# The key is a secret: npx wrangler secret put GEMINI_API_KEY

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https: data: blob:; img-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#ffffff">
+<title>PayPause</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <button id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <img id="logo" src="icons/icon-192.png" alt="" width="32" height="32">
+  <h1 id="title">PayPause</h1>
+</header>
+<main>
+  <section id="home">
+    <h2>Check before you pay</h2>
+    <p class="lead">Scan what you received, then verify who gets the money.</p>
+    <button class="tile primary" data-go="fraud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span><b>Scan a message or payment</b><small>Finds AutoPay traps, ₹1 requests and false promises</small></span></button>
+    <div class="list">
+      <button class="tile" id="verifyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>UPI verification</b><small>Check the receiver on SEBI</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="tile" data-go="media"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/></svg><span><b>Check a video</b><small>Signature, claims and editing hints</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="tile" data-go="helper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span><b>Explain a tip</b><small>Warning signs in plain words</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="list">
+      <button class="tile" data-go="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>Already paid?</b><small>Call 1930 and prepare your complaint</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div id="summary"></div>
+  </section>
+
+  <section id="fraud" hidden>
+    <p class="lead">Paste what you received. This check stays on your phone.</p>
+    <div class="panel">
+      <label for="msg">Message</label>
+      <textarea id="msg" rows="4" placeholder="Paste the message here"></textarea>
+      <label for="upi">UPI link or ID <span>optional</span></label>
+      <input id="upi" placeholder="name@bank or upi://pay?…" autocapitalize="off" autocomplete="off">
+      <button id="scan" class="main">Check for risk</button>
+    </div>
+    </section>
+
+  <section id="media" hidden>
+    <p class="lead">Look for a digital signature, then check what is said.</p>
+    <div class="panel">
+      <label class="drop" for="file">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/></svg>
+        <strong id="fileName">Choose a video</strong>
+      </label>
+      <input id="file" type="file" accept="video/*" class="sr">
+      <button id="c2pa" class="alt">Check digital signature (C2PA)</button>
+      <p id="c2paOut" class="status" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <label class="row"><input type="checkbox" id="okVideo"> <span>I agree to send this video to Google Gemini to analyse it. On a free key, Google may use it to improve its products.</span></label>
+      <button id="transcribe" class="alt">Analyse with AI (up to 14 MB)</button>
+      <p id="tStatus" class="status" aria-live="polite"></p>
+      <label for="script">What is said in the video</label>
+      <textarea id="script" rows="4" placeholder="Transcript appears here, or type it yourself"></textarea>
+      <label for="speaker">Who does it claim to be?</label>
+      <input id="speaker" placeholder="Person or organisation">
+      <button id="checkClip" class="main">Check this video</button>
+    </div>
+    </section>
+
+  <section id="helper" hidden>
+    <p class="lead">Paste an investment tip or a chatbot answer to see its warning signs.</p>
+    <div class="panel">
+      <label for="tip">Tip or AI answer</label>
+      <textarea id="tip" rows="6" placeholder="Paste it here"></textarea>
+      <label class="row"><input type="checkbox" id="okAi"> <span>Use AI help: send this text to Google Gemini. Numbers and IDs are removed first; names are not. On a free key, Google may use it to improve its products.</span></label>
+      <button id="explain" class="main">Explain this tip</button>
+    </div>
+    </section>
+
+  <section id="history" hidden>
+    <p class="lead">Kept on this phone only. Message text is not saved.</p>
+    <div id="histList"></div>
+    <button id="clearHist" class="alt">Clear history</button>
+  </section>
+
+  <section id="report" hidden>
+    <p class="lead">Act quickly. The sooner you report, the better.</p>
+    <a class="main btn danger" href="tel:1930">Call 1930</a>
+    <a class="alt btn" href="https://cybercrime.gov.in" target="_blank" rel="noopener">Open cybercrime.gov.in</a>
+    <div class="panel"><strong>Do these too</strong>
+      <ol><li>Tell your bank and ask them to block further debits.</li>
+      <li>In your UPI app, find AutoPay or mandates and cancel any you do not know.</li>
+      <li>Keep screenshots, the chat, the UPI ID and the transaction ID.</li></ol></div>
+    <div class="panel">
+      <label for="complaint">Complaint summary <span>fill in the blanks</span></label>
+      <textarea id="complaint" rows="10"></textarea>
+      <button id="copyComplaint" class="main">Copy summary</button>
+      <p id="copied" class="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="settings" hidden>
+    <p class="lead">Your key is encrypted and kept on this phone only.</p>
+    <div class="panel">
+      <div id="keyBox">
+        <label for="key">Gemini API key</label>
+        <input id="key" type="password" autocomplete="off" placeholder="Paste your key">
+        <p id="keyState" class="status"></p>
+        <button id="forget" class="alt">Remove key</button>
+      </div>
+      <div>
+        
+        <label for="dataUrl">Your GitHub repository link</label>
+        <input id="dataUrl" placeholder="https://github.com/you/repo">
+      </div>
+      <button id="save" class="main">Save</button>
+      <p id="saved" class="status" aria-live="polite"></p>
+      <p id="dataState" class="status"></p>
+    </div>
+      <div class="panel" id="watchBox" hidden>
+      <strong>Message warnings</strong>
+      <p class="status">Reads new notifications (WhatsApp, SMS, email and others) and warns you about risky words. Checked on this phone only. Nothing is sent or saved.</p>
+      <p id="watchState" class="status" aria-live="polite"></p>
+      <button id="watchToggle" class="main">Turn on warnings</button>
+      <button id="watchAccess" class="alt">Open notification access</button>
+      <button id="watchInfo" class="alt">Open app info</button>
+      <p class="status">If Android says the setting is restricted: open app info, tap the ⋮ menu, choose "Allow restricted settings", then try again.</p>
+    </div>
+  </section>
+
+  <div id="result" aria-live="polite"></div>
+
+  <footer><p>PayPause never approves a payment, never calls anyone a fraudster and gives no buy or sell advice.</p></footer>
+</main>
+<nav>
+  <button data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9H3z"/></svg>Home</button>
+  <button data-go="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>History</button>
+  <button data-go="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Report</button>
+  <button data-go="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
+</nav>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

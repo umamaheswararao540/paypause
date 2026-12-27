@@ -1,0 +1,126 @@
+{
+ "version": 2,
+ "updated": "2026-12-26",
+ "levels": {
+  "high": 6,
+  "medium": 3
+ },
+ "text": [
+  {
+   "id": "guaranteed",
+   "points": 3,
+   "label": "Promise of guaranteed profit",
+   "why": "A promise of certain profit from an investment is a major warning sign.",
+   "patterns": [
+    "guaranteed return",
+    "guaranteed profit",
+    "assured return",
+    "assured profit",
+    "risk[- ]?free",
+    "no risk",
+    "100% (profit|return|safe)",
+    "fixed daily (profit|return|income)",
+    "ఖచ్చితమైన లాభం",
+    "గ్యారంటీ",
+    "రిస్క్ లేదు",
+    "पक्का मुनाफ़ा",
+    "पक्का मुनाफा",
+    "गारंटी"
+   ],
+   "source": "https://investor.sebi.gov.in"
+  },
+  {
+   "id": "doubling",
+   "points": 3,
+   "label": "Doubling money or huge returns",
+   "why": "Claims of doubling money in a short time are common in scams.",
+   "patterns": [
+    "double your (money|investment)",
+    "money (will )?double",
+    "\\b([2-9]|10)x (return|profit)",
+    "\\d{1,3} ?% (daily|per day|weekly|per week|monthly|per month)",
+    "రెట్టింపు",
+    "డబుల్",
+    "दोगुना",
+    "डबल"
+   ],
+   "source": "https://investor.sebi.gov.in"
+  },
+  {
+   "id": "urgency",
+   "points": 2,
+   "label": "Pressure to act fast",
+   "why": "Rushing you so that you cannot think is a common scam method.",
+   "patterns": [
+    "today only",
+    "last chance",
+    "limited (seats|slots|time|offer)",
+    "(join|pay|invest) (now|today|immediately)",
+    "within \\d+ (minutes|hours)",
+    "act fast",
+    "ఈ రోజే",
+    "వెంటనే",
+    "త్వరపడండి",
+    "आज ही",
+    "तुरंत"
+   ],
+   "source": "https://cybercrime.gov.in"
+  },
+  {
+   "id": "group",
+   "points": 2,
+   "label": "Secret or VIP group",
+   "why": "Tips sold through WhatsApp or Telegram VIP groups are often part of a scam.",
+   "patterns": [
+    "vip (group|channel|member)",
+    "(join|add).{0,30}(whatsapp|telegram) (group|channel)",
+    "(whatsapp|telegram) (vip )?group",
+    "insider (tip|information|news)",
+    "secret (tip|strategy)",
+    "సీక్రెట్",
+    "గ్రూప్ లో చేర"
+   ],
+   "source": "https://cybercrime.gov.in"
+  },
+  {
+   "id": "advance",
+   "points": 3,
+   "label": "Asks for money first",
+   "why": "Be careful when asked to pay to join, verify, unlock or withdraw.",
+   "patterns": [
+    "(registration|joining|processing|verification|unlock|withdrawal) (fee|charge|amount|payment)",
+    "pay (rs\\.? ?|₹ ?)\\d+ (to|for) (join|verify|unlock|withdraw|register)",
+    "(rs\\.? ?|₹ ?)[12] (to )?(verify|join|test)",
+    "verification (rs\\.? ?|₹ ?)[12]",
+    "చేరడానికి.{0,20}కట్ట",
+    "verify చేయడానికి.{0,20}కట్ట"
+   ],
+   "source": "https://cybercrime.gov.in"
+  },
+  {
+   "id": "autopay",
+   "points": 3,
+   "label": "AutoPay or mandate request",
+   "why": "Once AutoPay is approved, money can be taken again and again.",
+   "patterns": [
+    "auto ?pay",
+    "e-?mandate",
+    "(approve|accept).{0,20}mandate",
+    "collect request"
+   ],
+   "source": "https://www.rbi.org.in"
+  },
+  {
+   "id": "apk",
+   "points": 4,
+   "label": "Outside app or screen sharing",
+   "why": "Installing an app from outside the store, or sharing your screen, is very risky.",
+   "patterns": [
+    "\\.apk\\b",
+    "(install|download) (this|our) (app|apk)",
+    "(screen ?share|anydesk|teamviewer)"
+   ],
+   "source": "https://cybercrime.gov.in"
+  }
+ ]
+}
